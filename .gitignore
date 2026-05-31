@@ -1,0 +1,7 @@
+export_for_R/
+test_output/
+*.h5ad
+*.rds
+__pycache__/
+*.pyc
+.DS_Store

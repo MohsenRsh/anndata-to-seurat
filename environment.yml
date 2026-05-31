@@ -1,0 +1,11 @@
+name: anndata-to-seurat
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.12
+  - anndata>=0.10
+  - scanpy>=1.9
+  - scipy>=1.11
+  - pandas>=2.0
+  - numpy>=1.24
