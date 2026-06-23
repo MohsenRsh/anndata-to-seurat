@@ -1,10 +1,12 @@
-# anndata-to-seurat
+# AnnData to Seurat Object Conversion (via Matrix Market)
 
-A minimal workflow to manually convert an AnnData (`.h5ad`) object into a Seurat object in R.
+A minimal workflow for **converting an AnnData (`.h5ad`) object into a Seurat object** in R, when tools like SeuratDisk, sceasy, and zellkonverter fail on a real (integrated, normalized) AnnData object.
 
-Most conversion tools expect a simple, clean `.h5ad` file. If your object has been through a real pipeline — integration, normalization, custom embeddings — those tools tend to fail silently or throw cryptic errors. This workflow sidesteps that by exporting each piece separately in formats that R reads natively, then reassembling them into a Seurat object by hand.
+Most conversion tools expect a simple, clean `.h5ad` file. If your object has been through a real pipeline — integration, normalization, custom embeddings — those tools tend to fail silently or throw cryptic errors. This workflow sidesteps that by exporting each piece of the AnnData object to **Matrix Market (`.mtx`) format** plus CSV metadata — formats R reads natively — then reassembling them into a Seurat object by hand with `Matrix::readMM` and `CreateSeuratObject`.
 
-The Python script exports. The R script imports. Every piece is accounted for.
+The Python script exports the AnnData object. The R script imports it as a Seurat object. Every piece is accounted for, nothing is silently dropped.
+
+Companion write-up: [AnnData to Seurat Object Conversion via Matrix Market](https://mohsenrsh.github.io/anndata-to-seurat.html).
 
 ---
 
